@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trig",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "trig.archival.zip", "custom_domain": true }
+  ],
+  // Worker Previews (`npx wrangler preview`) can build a test branch as test.trig.archival.zip.
+  "previews": {}
+}

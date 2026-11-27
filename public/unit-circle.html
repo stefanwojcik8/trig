@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit circle · Trigonometry</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar"><a class="back" href="index.html">← Back to home</a></div>
+  <h1>The unit circle</h1>
+  <p class="lede">Drag the point P around the circle. P = (cos θ, sin θ): cos θ is how far across P is (red), sin θ is how far up (blue), and tan θ is where the line OP meets the line x = 1 (purple).</p>
+
+  <div class="layout">
+    <div class="stage">
+      <div class="canvasbox"><canvas id="cv" tabindex="0" role="img" aria-label="Unit circle"></canvas></div>
+      <p class="hint">Drag P, or click the circle and use the arrow keys (Page Up and Page Down jump further).</p>
+      <div class="checks">
+        <label><input type="checkbox" id="showTan" checked> Show tan θ</label>
+        <label><input type="checkbox" id="showAstc"> Show which are positive (ASTC)</label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <section aria-labelledby="ah">
+        <h2 id="ah">Angle</h2>
+        <p class="big" id="angleBig" aria-live="polite"></p>
+        <div class="angrow">
+          <input type="range" id="slider" min="-360" max="360" step="1" value="30" aria-label="Angle θ in degrees">
+          <input type="text" id="angIn" class="angin" value="30°" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Type an angle">
+        </div>
+        <div class="angrow">
+          <div class="seg" role="radiogroup" aria-label="Units">
+            <label><input type="radio" name="unit" value="deg" checked> Degrees</label>
+            <label><input type="radio" name="unit" value="rad"> Radians</label>
+          </div>
+          <label class="row"><input type="checkbox" id="snap" checked> Snap to exact angles</label>
+        </div>
+        <p class="small">Type angles like 150, −45°, 5π/6 or 5pi/6. Angles past 360° or below 0° go round again.</p>
+      </section>
+
+      <section aria-labelledby="vh">
+        <h2 id="vh">Values</h2>
+        <div class="vals" id="vals" aria-live="polite"></div>
+        <p class="note" id="quadNote"></p>
+      </section>
+
+      <section aria-labelledby="sh">
+        <h2 id="sh">Symmetry: move P to</h2>
+        <div class="sym" id="sym"></div>
+        <p class="note" id="symNote" aria-live="polite">Pick one to see where P goes and how sin, cos and tan change. The dashed radius shows where P started.</p>
+      </section>
+
+      <section aria-labelledby="th">
+        <h2 id="th">Exact values</h2>
+        <div class="tablewrap"><table class="exact" id="exact"></table></div>
+        <p class="small">Click an angle to move P there.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/trig.js"></script>
+<script src="js/circle.js"></script>
+</body>
+</html>
